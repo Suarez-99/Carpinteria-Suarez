@@ -1,138 +1,234 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Suarez Muebles a Medida</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suárez Carpintería | Muebles a medida en Córdoba</title>
+<meta name="description" content="Suárez Carpintería: cocinas, alacenas, placards y muebles para comercios y oficinas, fabricados a medida en Córdoba. Presupuesto sin cargo.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F7F2EA;--sand:#EFE5D6;--line:#E2D6C4;--wood:#C9A57A;--brown:#3B2A1E;--ink:#2B1E14;--muted:#6B5643;--copper:#B5651D;--copper-d:#8A4B14}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--copper);color:#fff}
+.btn-primary:hover{background:var(--copper-d)}
+.btn-ghost{border:1px solid #B9A58C;color:var(--brown)}
+.btn-ghost:hover{background:var(--sand)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+header{position:sticky;top:0;z-index:20;background:rgba(247,242,234,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav img{height:52px;width:auto}
+.nav-links{display:flex;gap:28px;font-weight:500;color:var(--muted);font-size:.95rem}
+.nav-links a:hover{color:var(--copper)}
+.nav .btn{padding:10px 18px;font-size:.88rem}
+.hero{padding:64px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.pill{display:inline-block;background:#F1E1CC;color:var(--copper-d);font-size:.82rem;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.12;font-weight:700;color:var(--ink);margin-bottom:18px}
+h1 span{color:var(--copper)}
+.hero p{font-size:1.08rem;color:var(--muted);max-width:520px;margin-bottom:28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;height:520px;object-fit:cover;border-radius:24px}
+.hero-badge{position:absolute;left:-18px;bottom:28px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 10px 30px rgba(59,42,30,.15);font-size:.9rem}
+.hero-badge strong{display:block;color:var(--copper);font-size:1.05rem}
+.band{background:var(--brown);color:var(--cream)}
+.band .container{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:26px 24px;text-align:center}
+.band strong{display:block;font-size:1.15rem}
+.band span{font-size:.85rem;color:#D9C6AE}
+section{padding:80px 0}
+.eyebrow{color:var(--copper);font-weight:600;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.2;margin-bottom:14px}
+.lead{color:var(--muted);max-width:640px;margin-bottom:36px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.cat:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(59,42,30,.12)}
+.cat img{width:100%;height:280px;object-fit:cover}
+.cat div{padding:20px 22px 24px}
+.cat h3{font-size:1.15rem;margin-bottom:6px}
+.cat p{color:var(--muted);font-size:.93rem}
+.works{background:var(--sand)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;grid-auto-flow:dense;gap:14px}
+.gallery figure{position:relative;overflow:hidden;border-radius:16px;cursor:zoom-in}
+.gallery figure.tall{grid-row:span 2}
+.gallery figure.wide{grid-column:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:10px;bottom:10px;background:rgba(43,30,20,.78);color:#fff;font-size:.8rem;padding:5px 10px;border-radius:999px}
+.process-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.process-grid img{width:100%;height:520px;object-fit:cover;border-radius:24px}
+.steps{display:grid;gap:18px}
+.step{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.step b{flex:none;width:40px;height:40px;border-radius:50%;background:#F1E1CC;color:var(--copper-d);display:flex;align-items:center;justify-content:center}
+.step h3{font-size:1.02rem;margin-bottom:2px}
+.step p{color:var(--muted);font-size:.92rem}
+.cta{padding:0 0 80px}
+.cta-box{background:var(--copper);color:#fff;border-radius:28px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta-box h2{color:#fff;margin-bottom:6px}
+.cta-box p{color:#F6DEC4}
+.cta-box .btn{background:#fff;color:var(--copper-d)}
+footer{background:var(--brown);color:#D9C6AE;padding:36px 0;font-size:.9rem}
+footer .container{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:56px;width:auto}
+.float-wa{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:30}
+.float-wa svg{width:30px;height:30px;fill:#fff}
+.lightbox{position:fixed;inset:0;background:rgba(20,14,10,.9);display:none;align-items:center;justify-content:center;z-index:40;padding:24px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-height:90vh;border-radius:12px}
+@media (max-width:900px){
+.nav-links{display:none}
+.hero-grid,.process-grid{grid-template-columns:1fr}
+.hero-photo img,.process-grid img{height:380px}
+.hero-badge{left:12px}
+.band .container{grid-template-columns:repeat(2,1fr)}
+.cats{grid-template-columns:1fr}
+.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+.gallery figure.wide{grid-column:span 2}
+.cta-box{padding:32px}
+}
+</style>
 </head>
 <body>
-  <div class="page-wrap">
-    <header class="topbar">
-      <div class="container nav-container">
-        <a href="#inicio" class="logo" aria-label="Ir al inicio">
-          <img src="Img/IMG_5106-removebg-preview.png" alt="Suarez Carpintería" class="logo-image" />
-        </a>
 
-        <nav class="nav-links" aria-label="Navegación principal">
-          <a href="#inicio" class="active">Inicio</a>
-          <a href="#servicios">Servicios</a>
-          <a href="#galeria">Galería</a>
-          <a href="#nosotros">Nosotros</a>
-          <a href="#contacto">Contacto</a>
-        </nav>
+<header>
+  <div class="container nav">
+    <a href="#inicio" aria-label="Suárez Carpintería, ir al inicio"><img src="img/logo.png" alt="Suárez Carpintería"></a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#fabricamos">Qué fabricamos</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-primary js-wa" href="#" target="_blank" rel="noopener">Pedir presupuesto</a>
+  </div>
+</header>
 
-        <a id="top-whatsapp" class="btn btn-sm" target="_blank" rel="noopener noreferrer">
-          Solicitar Presupuesto sin cargo
-        </a>
+<main>
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">Fabricación propia en Córdoba</span>
+        <h1>Muebles a medida que <span>aprovechan cada centímetro</span></h1>
+        <p>Cocinas, baños, placards y muebles para comercios y oficinas. Medimos, diseñamos, fabricamos en nuestro taller e instalamos.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Presupuesto sin cargo</a>
+          <a class="btn btn-ghost" href="#trabajos">Ver trabajos</a>
+        </div>
       </div>
-    </header>
+      <div class="hero-photo">
+        <img src="img/biblioteca-led.jpg" alt="Mueble de guardado a medida con estantes iluminados con LED">
+        <div class="hero-badge"><strong>Garantía post-venta</strong>en todos nuestros trabajos</div>
+      </div>
+    </div>
+  </section>
 
-    <main>
-      <section id="inicio" class="hero">
-        <img
-          class="hero-bg"
-          src="Img/cocina-de-madera-con-mueble-de-almacenaje-e-isla-central_da95a90a_00574902_240110224103_1200x630.jpg"
-          alt="Cocina moderna y taller de carpintería"
-        />
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-          <h1>Convertimos tus espacios en lugares funcionales y elegantes</h1>
-          <p>Diseño personalizado · Fabricación a medida · Instalación profesional</p>
-          <a id="hero-whatsapp" class="btn btn-lg" target="_blank" rel="noopener noreferrer">
-            Solicitá tu presupuesto sin cargo
-          </a>
-        </div>
-      </section>
-
-      <section id="nosotros" class="intro">
-        <div class="container">
-          <h2>Diseñamos y fabricamos muebles a medida</h2>
-          <p>
-            Suarez Muebles a Medida ofrece soluciones personalizadas en muebles, cocinas integrales y equipamientos para tu hogar u oficina.
-          </p>
-        </div>
-      </section>
-
-      <section class="features">
-        <div class="container">
-          <h3>¿Por qué elegir Suarez Muebles a Medida?</h3>
-          <div class="features-grid">
-            <article>
-              <div class="feature-icon">
-                <img src="Img/handshake-regular-full.svg" alt="Atención personalizada" class="feature-icon-image" />
-              </div>
-              <p>Atención Personalizada</p>
-            </article>
-            <article>
-              <div class="feature-icon">
-                <img src="Img/hand-holding-dollar-solid-full.svg" alt="Presupuesto sin cargo" class="feature-icon-image" />
-              </div>
-              <p>Presupuesto sin Cargo</p>
-            </article>
-            <article>
-              <div class="feature-icon">
-                <img src="Img/industry-solid-full.svg" alt="Fabricación en Córdoba" class="feature-icon-image" />
-              </div>
-              <p>Fabricación en Córdoba</p>
-            </article>
-            <article>
-              <div class="feature-icon">
-                <img src="Img/house-solid-full.svg" alt="Materiales de calidad" class="feature-icon-image" />
-              </div>
-              <p>Materiales de Calidad</p>
-            </article>
-            <article>
-              <div class="feature-icon">
-                <img src="Img/circle-check-regular-full.svg" alt="Garantía post-venta" class="feature-icon-image" />
-              </div>
-              <p>Garantía Post-Venta</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="servicios" class="services">
-        <div class="container">
-          <h3>Nuestros <strong>Servicios Destacados</strong></h3>
-          <div class="cards" id="galeria">
-            <article class="card">
-              <img src="Img/01-5.webp" alt="Vestidores" />
-              <div class="card-title">Vestidores</div>
-            </article>
-            <article class="card">
-              <img src="Img/IMG_9114-min_1.webp" alt="Muebles de cocina" />
-              <div class="card-title">Muebles de cocina</div>
-            </article>
-            <article class="card">
-              <img src="Img/placard-delta-180-blanco-carpinteria-rivadavia-5-b6370c67ffe9198ddc17127780662180-1024-1024.webp" alt="Placards" />
-              <div class="card-title">Placards</div>
-            </article>
-            <article class="card">
-              <img src="Img/Dimensiones-personalizadas-600x300-px.jpeg" alt="Muebles de living" />
-              <div class="card-title">Muebles de living</div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="contacto" class="contact-cta">
-        <div class="container">
-          <h3>¿Listo para tu proyecto?</h3>
-          <p>Escribinos y coordinamos una visita o videollamada para tu diseño.</p>
-          <a id="contact-whatsapp" class="btn btn-lg" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
-        </div>
-      </section>
-    </main>
+  <div class="band">
+    <div class="container">
+      <div><strong>A medida</strong><span>Cada proyecto es único</span></div>
+      <div><strong>Sin cargo</strong><span>Presupuesto y asesoramiento</span></div>
+      <div><strong>Córdoba</strong><span>Fabricación en taller propio</span></div>
+      <div><strong>Instalación</strong><span>La hacemos nosotros</span></div>
+    </div>
   </div>
 
-  <a id="float-whatsapp" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp">
-    <img src="Img/whatsapp-brands-solid-full.svg" alt="WhatsApp" class="whatsapp-icon" />
-  </a>
+  <section id="fabricamos">
+    <div class="container">
+      <div class="eyebrow">Qué fabricamos</div>
+      <h2>Muebles pensados para tu espacio</h2>
+      <p class="lead">Trabajamos en melamina de primera calidad, con herrajes y terminaciones que duran. Estos son los trabajos que más hacemos.</p>
+      <div class="cats">
+        <article class="cat">
+          <img src="img/cocina-roble.jpg" alt="Bajo mesada y alacena de cocina en melamina color roble">
+          <div><h3>Cocinas y baños</h3><p>Bajo mesadas, alacenas, vanitorys y columnas de baño, en el color y la medida que necesites.</p></div>
+        </article>
+        <article class="cat">
+          <img src="img/aparador-frente.jpg" alt="Mueble bajo con puertas corredizas en melamina tono nogal">
+          <div><h3>Placards y guardado</h3><p>Placards, despensas, estanterías y muebles bajos con puertas batientes o corredizas.</p></div>
+        </article>
+        <article class="cat">
+          <img src="img/recepcion-odontologia.jpg" alt="Mostrador de recepción con revestimiento de listones de madera para un consultorio odontológico">
+          <div><h3>Comercios y oficinas</h3><p>Mostradores de recepción, revestimientos de pared, escritorios y equipamiento para tu negocio.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <script src="script.js"></script>
+  <section class="works" id="trabajos">
+    <div class="container">
+      <div class="eyebrow">Trabajos realizados</div>
+      <h2>Algunos de nuestros proyectos</h2>
+      <p class="lead">Fotos reales de muebles fabricados e instalados por nuestro equipo. Tocá una foto para verla más grande.</p>
+      <div class="gallery">
+        <figure class="tall"><img src="img/recepcion-instalacion.jpg" alt="Instalación de mostrador de recepción" loading="lazy"><figcaption>Recepción de consultorio</figcaption></figure>
+        <figure class="wide"><img src="img/aparador-corredizo.jpg" alt="Mueble bajo con puertas corredizas" loading="lazy"><figcaption>Mueble con puertas corredizas</figcaption></figure>
+        <figure class="tall"><img src="img/estanteria.jpg" alt="Estantería de despensa en melamina blanca" loading="lazy"><figcaption>Despensa a medida</figcaption></figure>
+        <figure><img src="img/alacena-cocina.jpg" alt="Alacenas de cocina en melamina clara" loading="lazy"><figcaption>Alacenas</figcaption></figure>
+        <figure><img src="img/escritorio.jpg" alt="Escritorio con cajoneras a medida" loading="lazy"><figcaption>Escritorio con cajoneras</figcaption></figure>
+        <figure class="tall"><img src="img/placard-obra.jpg" alt="Placard alto y mueble con estantes" loading="lazy"><figcaption>Placard y estantes</figcaption></figure>
+        <figure class="tall"><img src="img/bano-vanitory.jpg" alt="Vanitory y columna de baño en melamina gris" loading="lazy"><figcaption>Vanitory y columna de baño</figcaption></figure>
+        <figure class="tall"><img src="img/cocina-obra.jpg" alt="Muebles de cocina en esquina durante la instalación" loading="lazy"><figcaption>Cocina en esquina</figcaption></figure>
+        <figure class="tall"><img src="img/biblioteca-led.jpg" alt="Mueble con iluminación LED" loading="lazy"><figcaption>Mueble con luz LED</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="container process-grid">
+      <img src="img/instalacion-placard.jpg" alt="Carpintero de Suárez instalando un placard a medida" loading="lazy">
+      <div>
+        <div class="eyebrow">Cómo trabajamos</div>
+        <h2>De la idea a tu casa, sin intermediarios</h2>
+        <p class="lead">Nos encargamos de todo el proceso para que tengas un mueble que entra justo y dura años.</p>
+        <div class="steps">
+          <div class="step"><b>1</b><div><h3>Nos contás tu idea</h3><p>Por WhatsApp, con fotos o medidas aproximadas del espacio.</p></div></div>
+          <div class="step"><b>2</b><div><h3>Medimos y diseñamos</h3><p>Visitamos el lugar, tomamos medidas exactas y te pasamos el presupuesto sin cargo.</p></div></div>
+          <div class="step"><b>3</b><div><h3>Fabricamos en el taller</h3><p>Cortamos, armamos y terminamos cada pieza en nuestro taller de Córdoba.</p></div></div>
+          <div class="step"><b>4</b><div><h3>Instalamos</h3><p>Lo instala nuestro propio equipo y te queda la garantía post-venta.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contacto">
+    <div class="container">
+      <div class="cta-box">
+        <div><h2>¿Arrancamos tu proyecto?</h2><p>Escribinos y coordinamos una visita o videollamada.</p></div>
+        <a class="btn js-wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <img src="img/logo-blanco.png" alt="Suárez Carpintería">
+    <div>Muebles a medida · Córdoba, Argentina</div>
+    <div>© 2026 Suárez Carpintería</div>
+  </div>
+</footer>
+
+<a class="float-wa js-wa" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
+
+<script>
+const WA = "https://wa.me/5493512278458?text=" + encodeURIComponent("Hola! Quiero solicitar un presupuesto sin cargo para muebles a medida.");
+document.querySelectorAll(".js-wa").forEach(a => a.href = WA);
+const lb = document.getElementById("lightbox"), lbImg = lb.querySelector("img");
+document.querySelectorAll(".gallery figure").forEach(f => f.addEventListener("click", () => {
+  const i = f.querySelector("img"); lbImg.src = i.src; lbImg.alt = i.alt; lb.classList.add("open");
+}));
+lb.addEventListener("click", () => lb.classList.remove("open"));
+document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+</script>
 </body>
 </html>
